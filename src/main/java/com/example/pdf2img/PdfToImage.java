@@ -91,9 +91,9 @@ public final class PdfToImage {
 
     private static void writeImage(BufferedImage image, Path path) throws IOException {
         String format = extensionOf(path);
-        if (format.equals("jpg") || format.equals("jpeg")) {
+        if (format.equalsIgnoreCase("jpg") || format.equalsIgnoreCase("jpeg")) {
             writeJpeg(image, path);
-        } else if (format.equals("png")) {
+        } else if (format.equalsIgnoreCase("png")) {
             try (OutputStream out = Files.newOutputStream(path)) {
                 if (!ImageIO.write(image, "png", out)) {
                     throw new IOException("无法写出图片: " + path);
