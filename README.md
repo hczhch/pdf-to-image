@@ -12,7 +12,7 @@
 
 ## 环境要求
 
-- JDK 21 及以上
+- JDK 25 及以上
 - Maven 3.6+
 
 ## 构建
@@ -22,6 +22,14 @@ mvn clean package
 ```
 
 产物位于 `target/pdf-to-image-1.0.0.jar`。
+
+## 测试
+
+```bash
+mvn test
+```
+
+测试使用 JUnit 5，并借助 PDFBox 现场生成 PDF，无需外层输入文件。
 
 ## 使用
 
